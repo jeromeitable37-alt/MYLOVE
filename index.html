@@ -365,5 +365,27 @@
             alert("I Love You More! ❤️");
         }
     </script>
+
+<div id="musicPlayer" style="position:fixed;bottom:15px;right:15px;z-index:9999;">
+<button id="musicBtn">🎵 Play Music</button>
+<iframe id="musicFrame" width="0" height="0" style="border:0;opacity:0" allow="autoplay"></iframe>
+</div>
+
+<script>
+const musicBtn=document.getElementById('musicBtn');
+const musicFrame=document.getElementById('musicFrame');
+let playing=false;
+const videoID='908773h7OAM';
+function playMusic(){
+musicFrame.src=`https://www.youtube.com/embed/${videoID}?start=11&autoplay=1&loop=1&playlist=${videoID}&controls=0&enablejsapi=1`;
+playing=true;musicBtn.textContent='⏸ Pause Music';
+}
+function pauseMusic(){
+musicFrame.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}), '*');
+playing=false;musicBtn.textContent='🎵 Play Music';
+}
+musicBtn.onclick=()=>playing?pauseMusic():playMusic();
+document.body.addEventListener('click',()=>{if(!playing)playMusic();},{once:true});
+</script>
 </body>
 </html>
