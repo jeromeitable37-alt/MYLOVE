@@ -20,6 +20,7 @@
             color: #444;
             overflow-x: hidden;
         }
+        
 
         /* Progress Bar */
         .progress-container {
@@ -268,7 +269,7 @@
     <section class="finale">
         <h2>Happy Valentine's Day!</h2>
         <p>You are my greatest adventure and my favorite person.</p>
-        <button class="heart-btn" onclick="celebrate()">Click for a Surprise</button>
+        <button class="heart-btn" onclick="celebrate(); playMusic()">Click for a Surprise</button>
     </section>
 
     <canvas id="heart-canvas"></canvas>
@@ -385,7 +386,7 @@ musicFrame.contentWindow.postMessage(JSON.stringify({event:'command',func:'pause
 playing=false;musicBtn.textContent='🎵 Play Music';
 }
 musicBtn.onclick=()=>playing?pauseMusic():playMusic();
-document.body.addEventListener('click',()=>{if(!playing)playMusic();},{once:true});
+
 </script>
 </body>
 </html>
